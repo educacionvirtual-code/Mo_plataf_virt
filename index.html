@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 2: Tecnologías y uso de plataformas virtuales | UDLA</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome para íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Configuración de Tailwind para paleta personalizada -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#F97316',    /* Naranja vibrante */
+                        primaryDark: '#C2410C', /* Naranja oscuro */
+                        primaryLight: '#FFEDD5',/* Naranja muy claro para fondos */
+                        grayDark: '#374151',    /* Gris oscuro para textos */
+                        grayLight: '#F3F4F6',   /* Gris claro para secciones */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Utilidad para el acordeón */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, opacity 0.3s ease-out, padding 0.3s ease-out;
+            opacity: 0;
+        }
+        
+        .accordion-content.open {
+            max-height: 1000px; /* Suficiente espacio para el contenido */
+            opacity: 1;
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .accordion-btn.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Sombra interactiva en tarjetas */
+        .hover-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(249, 115, 22, 0.4);
+        }
+
+        /* Animación para las pantallas */
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-grayLight text-grayDark">
+
+    <!-- Navegación Sticky -->
+    <nav class="bg-white shadow-md fixed w-full z-50 top-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center gap-2">
+                        <i class="fa-solid fa-graduation-cap text-primary text-2xl"></i>
+                        <span class="font-bold text-xl text-grayDark tracking-tight">UDLA <span class="text-primary">Docencia</span></span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" data-target="inicio" class="menu-link text-primary font-bold transition">Inicio</a>
+                    <a href="#descripcion" data-target="descripcion" class="menu-link text-gray-600 hover:text-primary transition font-medium">Descripción</a>
+                    <a href="#resultados" data-target="resultados" class="menu-link text-gray-600 hover:text-primary transition font-medium">Resultados</a>
+                    <a href="#temario" data-target="temario" class="menu-link text-gray-600 hover:text-primary transition font-medium">Temario</a>
+                    <a href="#evaluacion" data-target="evaluacion" class="menu-link text-gray-600 hover:text-primary transition font-medium">Evaluación</a>
+                </div>
+                <!-- Menú Móvil -->
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-primary focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Dropdown Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <a href="#inicio" data-target="inicio" class="menu-link block px-4 py-2 text-sm text-primary font-bold bg-primaryLight">Inicio</a>
+            <a href="#descripcion" data-target="descripcion" class="menu-link block px-4 py-2 text-sm text-gray-700 hover:bg-primaryLight hover:text-primary">Descripción</a>
+            <a href="#resultados" data-target="resultados" class="menu-link block px-4 py-2 text-sm text-gray-700 hover:bg-primaryLight hover:text-primary">Resultados</a>
+            <a href="#temario" data-target="temario" class="menu-link block px-4 py-2 text-sm text-gray-700 hover:bg-primaryLight hover:text-primary">Temario</a>
+            <a href="#evaluacion" data-target="evaluacion" class="menu-link block px-4 py-2 text-sm text-gray-700 hover:bg-primaryLight hover:text-primary">Evaluación</a>
+        </div>
+    </nav>
+
+    <!-- Header / Hero Section -->
+    <header id="inicio" class="screen-section fade-in pt-24 pb-16 md:pt-32 md:pb-24 bg-white relative overflow-hidden min-h-screen flex flex-col justify-center">
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full bg-primaryLight opacity-50 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-gray-200 opacity-50 blur-3xl"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="text-left">
+                    <span class="text-primary font-bold tracking-wider uppercase text-sm mb-4 inline-flex items-center px-3 py-1 rounded-full bg-primaryLight border border-orange-200">
+                        <i class="fa-solid fa-bookmark mr-2"></i> Diplomado en Docencia Universitaria
+                    </span>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 mb-6 leading-tight">
+                        Módulo 2: <span class="text-primary">Tecnologías y uso de plataformas virtuales</span>
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                        Al servicio de los procesos de enseñanza-aprendizaje. Aprende a integrar metodologías activas y recursos digitales en tu docencia para crear entornos virtuales dinámicos.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#descripcion" data-target="descripcion" class="action-link px-6 py-3 bg-primary text-white font-bold rounded-lg shadow-lg hover:bg-primaryDark transition transform hover:-translate-y-1">
+                            Comenzar Exploración <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Ficha Técnica -->
+                <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100 relative">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-primary rounded-l-2xl"></div>
+                    <h3 class="text-2xl font-bold text-grayDark mb-6 border-b pb-4"><i class="fa-solid fa-clipboard-list text-primary mr-2"></i> Ficha Técnica</h3>
+                    
+                    <ul class="space-y-5">
+                        <li class="flex items-center justify-between">
+                            <div class="flex items-center text-gray-600"><i class="fa-solid fa-laptop-code text-primary w-6"></i> Régimen</div>
+                            <span class="font-semibold text-gray-900 bg-gray-100 px-3 py-1 rounded-md text-sm">Online - Sincrónico</span>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <div class="flex items-center text-gray-600"><i class="fa-solid fa-chalkboard-user text-primary w-6"></i> Horas Cátedra (OLS)</div>
+                            <span class="font-semibold text-gray-900">8 Horas</span>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <div class="flex items-center text-gray-600"><i class="fa-solid fa-user-clock text-primary w-6"></i> Trabajo Personal (NP)</div>
+                            <span class="font-semibold text-gray-900">4 Horas</span>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <div class="flex items-center text-gray-600"><i class="fa-solid fa-stopwatch text-primary w-6"></i> Horas Totales</div>
+                            <span class="font-semibold text-gray-900 text-lg">12 Horas</span>
+                        </li>
+                        <li class="flex items-center justify-between border-t pt-4">
+                            <div class="flex items-center text-gray-600"><i class="fa-solid fa-star text-primary w-6"></i> Créditos SCUDLA</div>
+                            <span class="font-bold text-primary text-xl bg-primaryLight px-4 py-1 rounded-full">2</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Descripción del Módulo -->
+    <section id="descripcion" class="screen-section fade-in pt-24 pb-16 bg-grayLight min-h-screen flex flex-col justify-center" style="display: none;">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-extrabold text-gray-900">Acerca del Módulo</h2>
+                <div class="w-24 h-1 bg-primary mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-200">
+                <div class="grid grid-cols-1 lg:grid-cols-2">
+                    <!-- Propósito -->
+                    <div class="p-10 lg:p-12 bg-white">
+                        <div class="w-14 h-14 bg-primaryLight rounded-2xl flex items-center justify-center mb-6">
+                            <i class="fa-solid fa-bullseye text-2xl text-primary"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Propósito Formativo</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            Este módulo permite que los estudiantes adquieran los conocimientos teóricos y prácticos para <strong>transferir a sus asignaturas</strong> un conjunto de metodologías y recursos digitales, con un fuerte énfasis en la integración de tecnología y el uso de entornos virtuales de aprendizaje (AVA).
+                        </p>
+                        <p class="text-gray-600 leading-relaxed">
+                            Aprenderás a desarrollar de manera práctica cápsulas digitales, videos, presentaciones interactivas y guías, apoyando eficientemente los procesos de evaluación tanto sumativa como formativa.
+                        </p>
+                    </div>
+
+                    <!-- Nuestro Enfoque -->
+                    <div class="p-10 lg:p-12 bg-grayDark text-white relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-48 h-48 bg-gray-600 rounded-full opacity-20 -mr-20 -mt-20"></div>
+                        <h3 class="text-2xl font-bold mb-8 relative z-10">Pilares del Aprendizaje</h3>
+                        
+                        <div class="space-y-6 relative z-10">
+                            <div class="flex items-start gap-4">
+                                <div class="mt-1 bg-primary p-2 rounded-lg text-white">
+                                    <i class="fa-solid fa-brain"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-primaryLight">Conceptual</h4>
+                                    <p class="text-gray-300 text-sm mt-1">Identificación y comprensión de conceptos claves para la enseñanza efectiva en entornos virtuales modernos.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="mt-1 bg-primary p-2 rounded-lg text-white">
+                                    <i class="fa-solid fa-gears"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-primaryLight">Procedimental</h4>
+                                    <p class="text-gray-300 text-sm mt-1">Creación práctica y edición de cápsulas, vídeos y guías para innovar y enriquecer la labor docente.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="mt-1 bg-primary p-2 rounded-lg text-white">
+                                    <i class="fa-solid fa-users"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-primaryLight">Actitudinal</h4>
+                                    <p class="text-gray-300 text-sm mt-1">Fomento de un espíritu de trabajo colaborativo y una predisposición positiva hacia la innovación con TICs.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resultados de Aprendizaje -->
+    <section id="resultados" class="screen-section fade-in pt-24 pb-16 bg-white min-h-screen flex flex-col justify-center" style="display: none;">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="text-center mb-16">
+                <span class="text-primary font-bold uppercase tracking-widest text-sm">Competencias a desarrollar</span>
+                <h2 class="text-4xl font-extrabold text-gray-900 mt-2">Resultados de Aprendizaje</h2>
+                <p class="mt-4 text-xl text-gray-600 max-w-2xl mx-auto">Al finalizar exitosamente este módulo, el docente universitario será capaz de:</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- RA1 -->
+                <div class="bg-white rounded-2xl p-8 hover-card border border-gray-100 shadow-lg relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gray-200 group-hover:bg-primary transition-colors"></div>
+                    <div class="w-14 h-14 bg-primaryLight rounded-xl flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-lightbulb text-2xl"></i>
+                    </div>
+                    <span class="text-xs font-bold text-gray-400 mb-2 block">RA1</span>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Identificar</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Los conceptos fundamentales de aprendizaje digital y educación online, enmarcados bajo las nuevas tendencias educativas mundiales.
+                    </p>
+                </div>
+                
+                <!-- RA2 -->
+                <div class="bg-white rounded-2xl p-8 hover-card border border-gray-100 shadow-lg relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gray-200 group-hover:bg-primary transition-colors"></div>
+                    <div class="w-14 h-14 bg-primaryLight rounded-xl flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-microscope text-2xl"></i>
+                    </div>
+                    <span class="text-xs font-bold text-gray-400 mb-2 block">RA2</span>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Analizar</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Las diversas metodologías y recursos con apoyo tecnológico que permiten generar una experiencia de aprendizaje activo en los estudiantes.
+                    </p>
+                </div>
+
+                <!-- RA3 (Inferido para fluidez) -->
+                <div class="bg-white rounded-2xl p-8 hover-card border border-gray-100 shadow-lg relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gray-200 group-hover:bg-primary transition-colors"></div>
+                    <div class="w-14 h-14 bg-primaryLight rounded-xl flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-sliders text-2xl"></i>
+                    </div>
+                    <span class="text-xs font-bold text-gray-400 mb-2 block">RA3</span>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Implementar</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Herramientas interactivas y recursos de los Ambientes Virtuales de Aprendizaje (AVA) para dinamizar clases en modalidad online e híbrida.
+                    </p>
+                </div>
+
+                <!-- RA5 -->
+                <div class="bg-white rounded-2xl p-8 hover-card border border-gray-100 shadow-lg relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gray-200 group-hover:bg-primary transition-colors"></div>
+                    <div class="w-14 h-14 bg-primaryLight rounded-xl flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-pen-ruler text-2xl"></i>
+                    </div>
+                    <span class="text-xs font-bold text-gray-400 mb-2 block">RA4</span>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Diseñar</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Experiencias de aprendizaje sincrónico y asincrónico con mediación de recursos digitales para potenciar tu propia acción docente.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Temario y Contenidos -->
+    <section id="temario" class="screen-section fade-in pt-24 pb-16 bg-grayLight border-t border-gray-200 min-h-screen" style="display: none;">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-extrabold text-gray-900">Ruta de Aprendizaje</h2>
+                <p class="mt-4 text-xl text-gray-600">Estructura semanal del programa, cátedras y actividades</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                
+                <!-- Timeline/Acordeón Column -->
+                <div class="lg:col-span-2 space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-300 before:to-transparent">
+                    
+                    <!-- Unidad 1 -->
+                    <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-primary text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                            <span class="font-bold">1</span>
+                        </div>
+                        <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white p-6 rounded-xl shadow-md border border-gray-100 hover-card">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-bold text-primary">Clases 1 y 2</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-gray-900 mb-2">Aprendizaje digital y participación activa</h3>
+                            <p class="text-gray-600 text-sm mb-3">Integración curricular de tecnología, entornos virtuales y uso de herramientas para crear cápsulas digitales.</p>
+                            <div class="bg-gray-50 p-3 rounded text-sm text-gray-700 border-l-2 border-primary">
+                                <i class="fa-solid fa-comments text-primary mr-2"></i> Foro de socialización<br>
+                                <i class="fa-solid fa-file-signature text-primary mr-2 mt-2"></i> <strong>Cátedra 1:</strong> Mapa mental
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Unidad 2 -->
+                    <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-primary text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                            <span class="font-bold">2</span>
+                        </div>
+                        <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white p-6 rounded-xl shadow-md border border-gray-100 hover-card">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-bold text-primary">Clases 3 y 4</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-gray-900 mb-2">Enseñanza en línea e híbrida</h3>
+                            <p class="text-gray-600 text-sm mb-3">Definición y características de un Ambiente Virtual de Aprendizaje (AVA), plataformas y recursos digitales.</p>
+                            <div class="bg-gray-50 p-3 rounded text-sm text-gray-700 border-l-2 border-primary">
+                                <i class="fa-solid fa-video text-primary mr-2"></i> <strong>Ejercicio 1:</strong> Elaboración práctica de cápsula digital
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Unidad 3 -->
+                    <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-primary text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                            <span class="font-bold">3</span>
+                        </div>
+                        <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white p-6 rounded-xl shadow-md border border-gray-100 hover-card">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-bold text-primary">Clases 5 y 6</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-gray-900 mb-2">Actividades en ambiente virtual</h3>
+                            <p class="text-gray-600 text-sm mb-3">Metodologías de aprendizaje activo, tecnologías en AVA y apoyo tecnológico en presencialidad e hibridez.</p>
+                            <div class="bg-gray-50 p-3 rounded text-sm text-gray-700 border-l-2 border-primary">
+                                <i class="fa-solid fa-users-gear text-primary mr-2"></i> <strong>Ejercicio 2:</strong> Listado analizado colaborativo
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Unidad 4 -->
+                    <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-primary text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                            <span class="font-bold">4</span>
+                        </div>
+                        <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white p-6 rounded-xl shadow-md border border-gray-100 hover-card">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-bold text-primary">Clases 7 y 8</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-gray-900 mb-2">Diseño y evaluación en AVA</h3>
+                            <p class="text-gray-600 text-sm mb-3">Diseño instruccional, ventajas de plataformas para aprendizaje colaborativo y evaluación virtual.</p>
+                            <div class="bg-primaryLight p-3 rounded text-sm text-primaryDark border border-orange-200 font-bold">
+                                <i class="fa-solid fa-graduation-cap text-primary mr-2"></i> Examen Final del Módulo
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recursos Informáticos Panel -->
+                <div class="lg:col-span-1">
+                    <div class="bg-grayDark text-white rounded-2xl shadow-xl p-8 sticky top-24">
+                        <h3 class="text-2xl font-bold mb-6 border-b border-gray-600 pb-4">Recursos Informáticos</h3>
+                        <p class="text-gray-300 text-sm mb-6">Plataformas e infraestructura tecnológica requerida y utilizada durante las sesiones:</p>
+                        
+                        <ul class="space-y-4">
+                            <li class="flex items-center bg-gray-700 p-4 rounded-xl">
+                                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mr-4 text-grayDark text-xl shrink-0">
+                                    <i class="fa-solid fa-chalkboard"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-primaryLight">Aula Virtual Blackboard</h4>
+                                    <p class="text-xs text-gray-400">Plataforma LMS principal institucional.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-center bg-gray-700 p-4 rounded-xl">
+                                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mr-4 text-blue-500 text-xl shrink-0">
+                                    <i class="fa-solid fa-video"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-primaryLight">Zoom</h4>
+                                    <p class="text-xs text-gray-400">Para sesiones sincrónicas online.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-center bg-gray-700 p-4 rounded-xl">
+                                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mr-4 text-primary text-xl shrink-0">
+                                    <i class="fa-solid fa-window-maximize"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-primaryLight">Aplicaciones Web</h4>
+                                    <p class="text-xs text-gray-400">Herramientas para elaboración de recursos educativos.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sistema de Evaluación -->
+    <section id="evaluacion" class="screen-section fade-in pt-24 pb-16 bg-white min-h-screen flex flex-col justify-center" style="display: none;">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-extrabold text-gray-900">Estrategia Evaluativa</h2>
+                <p class="mt-4 text-xl text-gray-600">Ponderaciones, normativas y referencias académicas</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+                <!-- Tabla de Ponderaciones -->
+                <div class="lg:col-span-2 overflow-x-auto rounded-2xl shadow-lg border border-gray-200">
+                    <table class="w-full text-left border-collapse bg-white">
+                        <thead>
+                            <tr class="bg-grayDark text-white">
+                                <th class="py-5 px-6 font-semibold">Componente Evaluativo</th>
+                                <th class="py-5 px-6 font-semibold hidden md:table-cell">Descripción</th>
+                                <th class="py-5 px-6 font-semibold">Modalidad</th>
+                                <th class="py-5 px-6 font-semibold text-center">Ponderación</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-700 divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50 transition">
+                                <td class="py-5 px-6 font-bold text-gray-900">Cátedra 1</td>
+                                <td class="py-5 px-6 hidden md:table-cell text-sm">Actividades de semana 2.</td>
+                                <td class="py-5 px-6"><span class="bg-blue-50 text-blue-600 border border-blue-100 py-1 px-3 rounded-full text-xs">Práctico</span></td>
+                                <td class="py-5 px-6 text-center font-extrabold text-primary text-lg">30%</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition bg-gray-50/50">
+                                <td class="py-5 px-6 font-bold text-gray-900">Cátedra 2</td>
+                                <td class="py-5 px-6 hidden md:table-cell text-sm">Cumplimiento de participación en aula / Foros y Quizz.</td>
+                                <td class="py-5 px-6"><span class="bg-green-50 text-green-600 border border-green-100 py-1 px-3 rounded-full text-xs">Continua</span></td>
+                                <td class="py-5 px-6 text-center font-extrabold text-primary text-lg">30%</td>
+                            </tr>
+                            <tr class="bg-primaryLight hover:bg-orange-200 transition border-t-2 border-primary">
+                                <td class="py-6 px-6 font-bold text-gray-900 text-lg">Cátedra 3</td>
+                                <td class="py-6 px-6 hidden md:table-cell text-sm text-gray-800">Examen / presentación de cierre.</td>
+                                <td class="py-6 px-6"><span class="bg-white text-primaryDark border border-orange-300 py-1 px-3 rounded-full text-xs font-bold">Integrativo</span></td>
+                                <td class="py-6 px-6 text-center font-black text-primaryDark text-2xl">40%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Normativa -->
+                <div class="lg:col-span-1 flex flex-col justify-between space-y-6">
+                    <div class="bg-gray-50 p-8 rounded-2xl border border-gray-200 h-full">
+                        <h4 class="font-bold text-xl text-gray-900 mb-6 flex items-center"><i class="fa-solid fa-scale-balanced text-primary mr-3"></i> Normativa del Módulo</h4>
+                        <ul class="space-y-4 text-gray-700">
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Asistencia mínima exigida: <strong class="text-gray-900">60%</strong>.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-triangle-exclamation text-yellow-500 mt-1 mr-3"></i>
+                                <span><strong>No existe eximición</strong> para la evaluación de examen final.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-award text-primary mt-1 mr-3"></i>
+                                <span>Nota de aprobación igual o superior a <strong class="text-gray-900 text-lg">4,0</strong>.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-ban text-red-500 mt-1 mr-3"></i>
+                                <span>El plagio será sancionado con la calificación mínima (1,0).</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bibliografía (Añadido del PDF) -->
+            <div class="bg-grayDark text-white rounded-2xl p-8 lg:p-10 shadow-lg relative overflow-hidden">
+                <i class="fa-solid fa-book-open-reader absolute right-0 bottom-0 text-9xl text-gray-700 opacity-20 -mb-4 -mr-4 transform -rotate-12"></i>
+                <h3 class="text-2xl font-bold mb-6 text-primaryLight"><i class="fa-solid fa-book mr-2 text-primary"></i> Bibliografía y Referencias</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-gray-300 relative z-10">
+                    <div class="bg-gray-800 p-5 rounded-xl border border-gray-700">
+                        <p class="mb-2"><strong class="text-white">Saza-Garzón, I. D. (2016).</strong></p>
+                        <p class="italic mb-2">"Estrategias didácticas en tecnologías web para ambientes virtuales de aprendizaje."</p>
+                        <p class="text-xs text-primary">Praxis, 12(1), 103-110.</p>
+                    </div>
+                    <div class="bg-gray-800 p-5 rounded-xl border border-gray-700">
+                        <p class="mb-2"><strong class="text-white">Sousa Santos, S., Peset González, M. J., & Muñoz Sepúlveda, J. A. (2021).</strong></p>
+                        <p class="italic mb-2">"La enseñanza híbrida mediante flipped classroom en la educación superior."</p>
+                        <p class="text-xs text-primary">Revista de educación.</p>
+                    </div>
+                    <div class="bg-gray-800 p-5 rounded-xl border border-gray-700 md:col-span-2">
+                        <p class="mb-2"><strong class="text-white">Viñals, A. y Cuenca, J. (2016).</strong></p>
+                        <p class="italic mb-2">"El rol del docente en la era digital."</p>
+                        <p class="text-xs text-primary">Revista Interuniversitaria de Formación del Profesorado, 86 (30.2) (2016), 103-114.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-grayDark text-white py-12 border-t-8 border-primary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h2 class="text-2xl font-bold tracking-wider mb-2">UDLA</h2>
+                    <p class="text-gray-400 font-medium italic mb-4">"Tu meta es la nuestra"</p>
+                    <p class="text-sm text-gray-400">Vicerrectoría Académica<br>Dirección General de Asuntos Académicos<br>Dirección de Desarrollo Digital</p>
+                </div>
+                <div class="md:text-right">
+                    <p class="text-sm text-gray-400 mb-2"><i class="fa-solid fa-book mr-2"></i> Programa actualizado: 2022</p>
+                    <p class="text-sm text-gray-400 mb-4"><i class="fa-solid fa-laptop-code mr-2"></i> Método: eLearning - Blackboard & Zoom</p>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-700 text-center text-xs text-gray-500">
+                Generado basado en el documento oficial: 01 Programa_Módulo 1 2023-10.pdf
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Lógica del menú móvil
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+
+            // Cerrar menú móvil al hacer clic en un enlace
+            const mobileLinks = menu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                });
+            });
+
+            // Lógica de Navegación SPA (Pantallas robusto)
+            function switchScreen(targetId) {
+                // 1. Ocultar todas las pantallas forzando estilos en línea (evita el problema de flex)
+                const screens = document.querySelectorAll('.screen-section');
+                screens.forEach(screen => {
+                    screen.style.display = 'none';
+                });
+
+                // 2. Mostrar la pantalla objetivo
+                const targetScreen = document.getElementById(targetId);
+                if (targetScreen) {
+                    targetScreen.classList.remove('fade-in');
+                    void targetScreen.offsetWidth; // Dispara un reflow para reiniciar la animación CSS
+                    targetScreen.classList.add('fade-in');
+                    targetScreen.style.display = ''; // Limpia la restricción en línea y muestra la pantalla
+                    window.scrollTo(0, 0); // Regresa el scroll arriba al cambiar de página
+                }
+
+                // 3. Actualizar la apariencia de los enlaces del menú de navegación
+                const menuLinks = document.querySelectorAll('.menu-link');
+                menuLinks.forEach(nav => {
+                    nav.classList.remove('text-primary', 'font-bold', 'bg-primaryLight');
+                    if (nav.closest('#mobile-menu')) {
+                        nav.classList.add('text-gray-700');
+                    } else {
+                        nav.classList.add('text-gray-600');
+                    }
+                });
+
+                // Añadir estilo activo solo al menú seleccionado
+                const activeLinks = document.querySelectorAll(`.menu-link[data-target="${targetId}"]`);
+                activeLinks.forEach(activeLink => {
+                    activeLink.classList.remove('text-gray-600', 'text-gray-700');
+                    activeLink.classList.add('text-primary', 'font-bold');
+                    if (activeLink.closest('#mobile-menu')) {
+                        activeLink.classList.add('bg-primaryLight');
+                    }
+                });
+            }
+
+            // Asignar el evento click tanto a elementos del menú (.menu-link) como a botones internos (.action-link)
+            document.querySelectorAll('.menu-link, .action-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('data-target');
+                    switchScreen(targetId);
+                });
+            });
+
+            // Lógica del Acordeón para el temario
+            const accordions = document.querySelectorAll('.accordion-btn');
+
+            accordions.forEach(acc => {
+                acc.addEventListener('click', function() {
+                    // Cierra los demás
+                    accordions.forEach(otherAcc => {
+                        if (otherAcc !== this && otherAcc.classList.contains('active')) {
+                            otherAcc.classList.remove('active');
+                            otherAcc.nextElementSibling.classList.remove('open');
+                        }
+                    });
+
+                    // Alternar el actual
+                    this.classList.toggle('active');
+                    const content = this.nextElementSibling;
+                    content.classList.toggle('open');
+                });
+            });
+
+            // Opcional: Abrir el primer acordeón por defecto
+            if(accordions.length > 0) {
+                accordions[0].click();
+            }
+        });
+    </script>
+</body>
+</html>
